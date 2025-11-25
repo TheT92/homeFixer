@@ -1,0 +1,54 @@
+server:
+  port: 8080
+
+spring:
+  main:
+    web-application-type: reactive
+  cloud:
+    gateway:
+      routes:
+        - id: user-service
+          uri: http://localhost:9081
+          predicates:
+            - Path=/user/**
+          filters:
+            - name: JwtAuth
+        - id: order-service
+          uri: http://localhost:9082
+          predicates:
+            - Path=/order/**
+          filters:
+            - JwtAuth
+        - id: image-service
+          uri: http://localhost:9082
+          predicates:
+            - Path=/images/**
+          filters:
+            - JwtAuth
+        - id: message-service
+          uri: http://localhost:9082
+          predicates:
+            - Path=/message/**
+          filters:
+            - JwtAuth
+        - id: worker-service
+          uri: http://localhost:9083
+          predicates:
+            - Path=/worker/**
+          filters:
+            - JwtAuth
+        - id: match-service
+          uri: http://localhost:9084
+          predicates:
+            - Path=/worker/**
+          filters:
+            - JwtAuth
+        - id: admin-service
+          uri: http://localhost:9086
+          predicates:
+            - Path=/admin/**
+          filters:
+            - JwtAuth
+
+  application:
+    name: gateway-service 

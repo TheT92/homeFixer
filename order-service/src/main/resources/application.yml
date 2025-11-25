@@ -1,0 +1,55 @@
+file-save-path: D:\uploadFile\home-fixer-images\
+server:
+  port: 9082
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/home-fixer?characterEncoding=UTF-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  sql:
+    init:
+      mode: always
+      # data-location: classpath:sql/config-data.sql
+      # schema-location: classpath:sql/config-schema.sql
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  data:
+    redis:
+      host: 127.0.0.1
+      port: 6379
+      password: # 如果没有密码可省略
+      database: 0 # 默认DB索引
+      lettuce:
+        pool:
+          max-active: 8 # 连接池最大连接数
+          max-idle: 8   # 连接池最大空闲连接
+          min-idle: 0   # 连接池最小空闲连接
+          max-wait: 500ms # 获取连接最大等待时间
+  kafka:
+    bootstrap-servers: localhost:9092
+    producer:
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer
+
+# 定时任务配置
+scheduling:
+  order-timeout:
+    # 未接单超时检查时间（每天早上3点）
+    unassigned-check-cron: "0 0 3 * * ?"
+    # 工人未上门超时检查时间（每天晚上11:59:59）
+    unvisited-check-cron: "59 59 23 * * ?"
+    # 是否启用定时任务
+    enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9085/eureka

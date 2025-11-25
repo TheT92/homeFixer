@@ -1,0 +1,55 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.homefixer</groupId>
+        <artifactId>home-fixer</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <artifactId>match-service</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Match Service</name>
+
+    <dependencies>
+        <!-- spring-cloud-starter-config 是为了让 Spring Boot 应用可以从一个中心化的配置服务器获取、加载、刷新配置，方便配置的统一管理和动态变更。 -->
+        <!-- spring-cloud-starter-config allows Spring Boot applications to get, load, and refresh configurations from a centralized configuration server, facilitating unified configuration management and dynamic changes. -->
+        <!-- 每个子服务需要单独引入该包，因为：每个子服务在 Maven 编译时是独立构建的。根 pom
+        中引入的依赖不会自动传递给子模块，除非你在子模块中也显式声明依赖。即便你用了父子结构，子模块只会自动继承 dependencyManagement 中的版本，而不会自动包含某个依赖。 -->
+        <!-- Each sub-service needs to introduce this package separately because: each sub-service is built independently during Maven compilation. Dependencies introduced in the root pom are not automatically passed to sub-modules unless you explicitly declare dependencies in sub-modules. Even with parent-child structure, sub-modules only automatically inherit versions from dependencyManagement, not automatically include dependencies. -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
+        </dependency>
+        <dependency>
+            <!-- 这个包不要放根目录也不要放common目录，网关服务不需要连数据库，会导致网关启动失败 -->
+            <!-- This package should not be placed in root directory or common directory, gateway service does not need to connect to database, will cause gateway startup failure -->
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-data-jpa</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.33</version> <!-- 请根据需要选择合适的版本 -->
+            <!-- Please choose the appropriate version as needed -->
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-client</artifactId>
+        </dependency>
+        <!-- eureka调用方依赖 -->
+        <!-- Eureka caller dependency -->
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+        </dependency>
+        <!-- 有时候新建子服务可能遇到头部包路径点不动，运行mvn clean install 后重启vscode即可 -->
+        <!-- Sometimes when creating new sub-services, package paths may not be clickable, run mvn clean install and restart vscode -->
+        <dependency>
+            <groupId>com.homefixer</groupId>
+            <artifactId>common</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+</project>

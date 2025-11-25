@@ -1,0 +1,106 @@
+server:
+  port: 9084
+  # 优化线程池配置
+  # Optimize thread pool configuration
+  tomcat:
+    threads:
+      max: 200  # 最大线程数
+      # Maximum thread count
+      min-spare: 10  # 最小空闲线程数
+      # Minimum idle thread count
+    max-connections: 8192  # 最大连接数
+    # Maximum connections
+    accept-count: 100  # 等待队列大小
+    # Wait queue size
+    connection-timeout: 20000  # 连接超时时间
+    # Connection timeout
+
+spring:
+  application:
+    name: match-service
+  datasource:
+    url: jdbc:mysql://localhost:3306/home-fixer?characterEncoding=UTF-8
+    username: root
+    password: root
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    # 优化连接池配置
+    # Optimize connection pool configuration
+    hikari:
+      maximum-pool-size: 20  # 最大连接池大小
+      # Maximum connection pool size
+      minimum-idle: 5  # 最小空闲连接数
+      # Minimum idle connections
+      connection-timeout: 30000  # 连接超时时间
+      # Connection timeout
+      idle-timeout: 600000  # 空闲连接超时时间
+      # Idle connection timeout
+      max-lifetime: 1800000  # 连接最大生命周期
+      # Maximum connection lifetime
+      leak-detection-threshold: 60000  # 连接泄漏检测阈值
+      # Connection leak detection threshold
+  sql:
+    init:
+      mode: always
+      # data-location: classpath:sql/config-data.sql
+      # schema-location: classpath:sql/config-schema.sql
+  jpa:
+    hibernate:
+      # update代表entity更新时会更新数据库表，none表示交给开发者处理表创建等工作，hibernate不处理
+      # update means hibernate will update database tables when entities are updated, none means leave table creation to developers, hibernate won't handle it
+      ddl-auto: update 
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQL8Dialect
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: match-service
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: '*'
+        # 优化Kafka消费者配置
+        # Optimize Kafka consumer configuration
+        max.poll.records: 500  # 单次拉取最大记录数
+        # Maximum records per poll
+        max.poll.interval.ms: 300000  # 最大拉取间隔
+        # Maximum poll interval
+        session.timeout.ms: 30000  # 会话超时时间
+        # Session timeout
+        heartbeat.interval.ms: 10000  # 心跳间隔
+        # Heartbeat interval
+        auto.offset.reset: earliest  # 偏移量重置策略
+        # Offset reset strategy
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:9085/eureka
+
+# 匹配服务配置
+# Match service configuration
+match:
+  # 初始匹配半径（米）
+  # Initial matching radius (meters)
+  initial-radius: 5000
+  # 最大匹配半径（米）
+  # Maximum matching radius (meters)
+  max-radius: 30000
+  # 半径扩展步长（米）
+  # Radius expansion step (meters)
+  expansion-step: 5000
+  # 最大扩展尝试次数
+  # Maximum expansion attempts
+  max-expansion-attempts: 6
+  # 匹配超时时间（毫秒）
+  # Matching timeout (milliseconds)
+  match-timeout: 30000
+  # 是否启用渐进式匹配
+  # Whether to enable progressive matching
+  progressive-matching: true
+  # 是否记录匹配统计
+  # Whether to record matching statistics
+  record-stats: true
+  # 统计数据保存时间（天）
+  # Statistics retention period (days)
+  stats-retention-days: 7

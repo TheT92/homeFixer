@@ -1,0 +1,40 @@
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+    xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+    xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+    <modelVersion>4.0.0</modelVersion>
+    <parent>
+        <groupId>com.homefixer</groupId>
+        <artifactId>home-fixer</artifactId>
+        <version>0.0.1-SNAPSHOT</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+    <!-- 注册中心，通过eureka服务使子服务间可以互相调用 -->
+    <!-- Registry center, enables inter-service communication through eureka service -->
+    <artifactId>eureka-service</artifactId>
+    <version>0.0.1-SNAPSHOT</version>
+    <name>Eureka Service</name>
+
+    <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-config</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>mysql</groupId>
+            <artifactId>mysql-connector-java</artifactId>
+            <version>8.0.33</version> <!-- 请根据需要选择合适的版本 -->
+            <!-- Please choose the appropriate version as needed -->
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
+        </dependency>
+        <!-- 有时候新建子服务可能遇到头部包路径点不动，运行mvn clean install 后重启vscode即可 -->
+        <!-- Sometimes when creating new sub-services, package paths may not be clickable, run mvn clean install and restart vscode -->
+        <dependency>
+            <groupId>com.homefixer</groupId>
+            <artifactId>common</artifactId>
+            <version>0.0.1-SNAPSHOT</version>
+        </dependency>
+    </dependencies>
+</project>
